@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;600&family=Ephesis&family=Charmonman:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Open Sans', sans-serif;
+background:#faf8f6;
+overflow-x:hidden;
+}
+
+.page{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transition:opacity 1s ease;
+position:relative;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+position:absolute;
+}
+
+h1{
+font-size:18px;
+font-weight:400;
+letter-spacing:1px;
+margin-bottom:10px;
+}
+
+.couple-welcome{
+font-family:'Ephesis', cursive;
+font-size:64px;
+margin-bottom:40px;
+color:#688680;
+}
+
+.couple-pw{
+font-family:'Ephesis', cursive;
+font-size:37px;
+margin-top:20px;
+color:#688680;
+}
+
+button{
+background:#688680;
+border:none;
+padding:14px 28px;
+font-size:16px;
+border-radius:30px;
+cursor:pointer;
+display:flex;
+align-items:center;
+color:white;
+gap:10px;
+transition:transform .2s ease, box-shadow .2s ease;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+.envelope{
+font-size:18px;
+color:white;
+}
+
+.main{
+animation:fadeUp 1.2s ease;
+}
+
+.bismillah{
+width:700px;
+max-width:80%;
+margin-top:1000px;
+margin-bottom:20px;
+}
+
+.salam{
+font-family:'Charmonman', cursive;
+font-size:30px;
+margin-top:0px;
+margin-bottom:20px;
+color:#343434;
+}
+
+.salam-foot{
+font-family:'Charmonman', cursive;
+font-size:30px;
+margin-top:30px;
+margin-bottom:60px;
+color:#343434;
+}
+
+.details-ridho{
+font-family:'Lexend', cursive;
+margin-top:-20px;
+line-height:1.8;
+}
+
+.details-pw{
+font-family:'Lexend', cursive;
+margin-top:-10px;
+margin-bottom:70;
+font-size:15px;
+line-height:1.8;
+}
+
+.details-map{
+font-family:'Lexend', cursive;
+margin-top:0px;
+margin-bottom:-30px;
+font-size:20px;
+line-height:1.8;
+}
+
+.details-add{
+font-family:'Lexend', cursive;
+margin-top:0px;
+margin-bottom:-30px;
+font-size:20px;
+line-height:1.8;
+}
+
+.details-hope{
+font-family:'Lexend', cursive;
+font-size:20px;
+margin-top:35px;
+line-height:1.8;
+}
+
+.details{
+font-family:'Lexend', cursive;
+font-size:20px;
+margin-top:0px;
+line-height:1.8;
+}
+
+.map{
+margin-top:20px;
+}
+
+.map img{
+width:350px;
+border-radius:12px;
+cursor:pointer;
+transition:transform .3s;
+}
+
+.map img:hover{
+transform:scale(1.05);
+}
+
+.flower{
+position:absolute;
+width:200px;
+opacity:.6;
+z-index:-1;
+}
+
+.flower-divider{
+margin:5px 0;
+display:flex;
+justify-content:center;
+}
+
+.flower-divider img{
+width:450px;
+opacity:0.85;
+}
+
+.flower.top-left{
+top:0;
+left:0;
+}
+
+.flower.bottom-right{
+top:0;
+right:0;
+transform:rotate(90deg);
+}
+
+.flower-footer{
+position: relative;
+width: 100%;
+height: 200px;
+margin-top: 80px;
+}
+
+.flower-left{
+position: absolute;
+bottom: 0;
+left: -20px;
+width: 200px;
+}
+
+.flower-right{
+position: absolute;
+bottom: 0;
+right: -20px;
+width: 200px;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all 1s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.reveal:nth-child(1){transition-delay:.1s;}
+.reveal:nth-child(2){transition-delay:.2s;}
+.reveal:nth-child(3){transition-delay:.3s;}
+.reveal:nth-child(4){transition-delay:.4s;}
+.reveal:nth-child(5){transition-delay:.5s;}
+.reveal:nth-child(6){transition-delay:.6s;}
+.reveal:nth-child(7){transition-delay:.7s;}
+.reveal:nth-child(8){transition-delay:.8s;}
+.reveal:nth-child(9){transition-delay:.9s;}
+.reveal:nth-child(10){transition-delay:.10s;}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<img src="flower1.png" class="flower top-left">
+<img src="flower1.png" class="flower bottom-right">
+
+<div id="welcome" class="page">
+
+<h1>Undangan Pernikahan</h1>
+
+<div class="couple-welcome">Asyifaa & Venda</div>
+
+<button onclick="openInvitation()">
+  
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2"
+stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M4 4h16v16H4z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+
+</svg>
+
+Buka Undangan
+</button>
+
+</div>
+
+
+<div id="mainPage" class="page hidden main">
+
+<img src="bismillah.png" class="bismillah">
+
+<div class="salam reveal">Assalamu'alaikum Wr. Wb.</div>
+
+<div class="details-ridho reveal">
+<p>Dengan memohon Ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan putra/putri kami :</p>
+</div>
+
+<div class="couple-pw reveal">Asyifaa Nabilah Nurfadhilah, S. Mat</div>
+<div class="details-pw reveal">
+<p>Putri dari Bapak Aay Sarif Hidayat, S.T dan Ibu Siti Nurhayati, S. T</p>
+</div>
+
+<div class="couple-pw reveal">&</div>
+
+<div class="couple-pw reveal">Venda Setya Nugraha, S. Kom</div>
+<div class="details-pw reveal">
+<p>Putra dari Bapak Saefudin dan Ibu Yayah Marlia </p>
+</div>
+
+<div class="flower-divider reveal">
+<img src="bunga-tengah.png" alt="divider bunga">
+</div>
+
+<div class="details reveal">
+<p>Yang Insya Allah akan diselenggarakan pada:</p>
+</div>
+
+<div class="details reveal">
+<p><b>Hari/Tanggal</b> : Minggu, 29 Maret 2026</p>
+<p><b>Waktu</b> : 10.00 WIB - 13.00 WIB</p>
+</div>
+
+<div class="details-map reveal">
+<p>Bertempat di:</p>
+</div>
+
+<div class="map reveal">
+<a href="https://maps.app.goo.gl/omzGhhTk3XSeVDgY7" target="_blank">
+<img src="map.jpg">
+</a>
+</div>
+
+<div class="details-map reveal">
+<p><b>Rush Lush Resto & Cafe</b></p>
+</div>
+
+<div class="details-add reveal">
+<p>Jl. Ciwastra No.184A, Mekarjaya, Kec. Rancasari, Kota Bandung, Jawa Barat 40287</p>
+</div>
+
+<div class="details-hope reveal">
+<p>
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+</p>
+</div>
+
+<div class="salam-foot reveal">Wassalamu'alaikum Wr. Wb.</div>
+
+
+<div class="flower-footer">
+<img src="flower-left.png" class="flower-left">
+<img src="flower-right.png" class="flower-right">
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+function openInvitation(){
+
+document.getElementById("welcome").classList.add("hidden")
+
+const main = document.getElementById("mainPage")
+main.classList.remove("hidden")
+
+document.getElementById("music").play()
+
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("active");
+}
+});
+});
+
+document.querySelectorAll(".reveal").forEach((el)=>{
+observer.observe(el);
+});
+
+}
+
+</script>
+
+</body>
+</html>
